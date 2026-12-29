@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10231d">
+  <meta name="description" content="MQR AI Assistant - English teacher and personal assistant">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>MQR AI ASSISTANT</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">MQR</div>
+    <div class="brand-copy"><strong>MQR AI ASSISTANT</strong><small>Your AI. Your Teacher. Your Assistant.</small></div>
+    <span class="online"><i></i> Ready</span>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="eyebrow">WELCOME BACK</div>
+        <h1>Hello, Qaiser <span>👋</span></h1>
+        <p>Your personal learning and productivity space.</p>
+        <div class="hero-actions">
+          <button class="primary" data-go="chat">Start chatting <span>→</span></button>
+          <button class="ghost" data-go="english">Learn English</button>
+        </div>
+      </div>
+      <div class="section-heading"><h2>Your workspace</h2><span>QUICK ACCESS</span></div>
+      <div class="feature-grid">
+        <button class="feature" data-go="english"><b>📚</b><strong>English Teacher</strong><small>Lessons & practice</small></button>
+        <button class="feature" data-go="chat"><b>💬</b><strong>AI Chat</strong><small>Ask in Urdu or English</small></button>
+        <button class="feature" data-go="translator"><b>🌐</b><strong>Translator</strong><small>Urdu ↔ English</small></button>
+        <button class="feature" data-go="jobs"><b>💼</b><strong>Overseas Jobs</strong><small>Research & preparation</small></button>
+        <button class="feature" data-go="tools"><b>🛠️</b><strong>Skills & Business</strong><small>Tailoring and mobile repair</small></button>
+        <button class="feature" data-go="tasks"><b>✓</b><strong>Daily Tasks</strong><small>Plan your day</small></button>
+      </div>
+      <div class="notice"><b>Note:</b> This starter app works without an AI API for its built-in lessons, task list and basic helper. Live AI answers require a secure backend connection.</div>
+    </section>
+
+    <section id="chat" class="page">
+      <div class="section-heading"><h2>AI Chat</h2><span>URDU • ROMAN URDU • ENGLISH</span></div>
+      <div id="chatLog" class="chat-log" aria-live="polite">
+        <div class="bubble assistant"><b>MQR AI</b><p>Assalam-o-alaikum Qaiser! How can I help you today?</p><small>السلام علیکم قیصر! آج میں آپ کی کیا مدد کر سکتا ہوں؟</small></div>
+      </div>
+      <div class="chat-tools">
+        <button class="mini" id="voiceInput" title="Voice input">🎙️</button>
+        <input id="chatInput" placeholder="Type your message..." autocomplete="off">
+        <button class="send" id="sendChat">Send</button>
+      </div>
+      <div class="hint">Try: “Teach me English”, “Translate: میں ٹھیک ہوں”, or “Give me today's sentences”.</div>
+    </section>
+
+    <section id="english" class="page">
+      <div class="section-heading"><h2>English Teacher</h2><span>DAY 1 • BEGINNER</span></div>
+      <div class="lesson-card">
+        <div class="lesson-top"><span class="pill">TODAY'S LESSON</span><span id="lessonCount">10 SENTENCES</span></div>
+        <h3>Daily English Sentences</h3>
+        <div id="sentences" class="sentence-list"></div>
+        <button class="primary full" id="newLesson">Show today's practice</button>
+      </div>
+      <div class="lesson-card">
+        <h3>Speaking practice</h3>
+        <p class="muted">Answer this question in English:</p>
+        <div class="question">Where are you from?</div>
+        <p class="urdu">آپ کہاں سے ہیں؟</p>
+        <input id="practiceAnswer" placeholder="I am from ...">
+        <button class="primary full" id="checkAnswer">Check my answer</button>
+        <div id="practiceFeedback" class="feedback"></div>
+      </div>
+      <div class="lesson-card">
+        <h3>Pronunciation</h3>
+        <p>Write an English word or sentence, then tap Speak.</p>
+        <input id="speakText" value="Good morning. How are you?">
+        <button class="secondary full" id="speakButton">🔊 Speak English</button>
+        <small class="muted">Voice availability depends on your phone and browser.</small>
+      </div>
+    </section>
+
+    <section id="translator" class="page">
+      <div class="section-heading"><h2>Translator</h2><span>QUICK PHRASES</span></div>
+      <div class="lesson-card">
+        <p class="muted">Choose a common phrase or type a sentence. Full translation needs an online translation service.</p>
+        <textarea id="translateInput" rows="3" placeholder="Type Urdu, Roman Urdu or English..."></textarea>
+        <div class="button-row"><button class="secondary" id="translateToEnglish">Urdu → English</button><button class="secondary" id="translateToUrdu">English → Urdu</button></div>
+        <div id="translationOutput" class="translation-output">Your translation will appear here.</div>
+      </div>
+      <div class="lesson-card">
+        <h3>Useful phrases</h3>
+        <div class="phrase"><span>How are you?</span><button data-copy="How are you?">Copy</button><small>آپ کیسے ہیں؟</small></div>
+        <div class="phrase"><span>I need your help.</span><button data-copy="I need your help.">Copy</button><small>مجھے آپ کی مدد چاہیے۔</small></div>
+        <div class="phrase"><span>I am looking for a job.</span><button data-copy="I am looking for a job.">Copy</button><small>میں نوکری تلاش کر رہا ہوں۔</small></div>
+      </div>
+    </section>
+
+    <section id="jobs" class="page">
+      <div class="section-heading"><h2>Overseas Job Assistant</h2><span>JOB PREPARATION</span></div>
+      <div class="lesson-card">
+        <h3>Before applying</h3>
+        <ul class="checklist">
+          <li>Check the employer's official website and registration.</li>
+          <li>Get a written job offer and employment contract.</li>
+          <li>Confirm visa and residence permit rules with official authorities.</li>
+          <li>Never pay an unverified agent or share passport details publicly.</li>
+          <li>Check salary, deductions, accommodation and who pays fees.</li>
+        </ul>
+        <div class="notice">This section is a preparation guide, not a live job database. Verify every vacancy and immigration rule using official sources.</div>
+      </div>
+      <div class="lesson-card">
+        <h3>Prepare your job profile</h3>
+        <p class="muted">Your current skill areas:</p>
+        <div class="tags"><span>Industrial sewing</span><span>Curtains & bedsheets</span><span>Mobile repairing</span><span>Driving</span></div>
+        <button class="secondary full" id="jobChecklist">Show application checklist</button>
+        <div id="jobResult" class="feedback"></div>
+      </div>
+    </section>
+
+    <section id="tools" class="page">
+      <div class="section-heading"><h2>Skills & Business</h2><span>PRACTICAL HELP</span></div>
+      <div class="lesson-card"><h3>🧵 Tailoring</h3><p>Get help with industrial sewing, curtains, bedsheets, pillow covers, cushions, garment stitching, costing and customer communication.</p></div>
+      <div class="lesson-card"><h3>📱 Mobile repairing</h3><p>Learn diagnostics, hardware basics, software troubleshooting, customer service and repair-shop planning.</p></div>
+      <div class="lesson-card"><h3>💡 Business ideas</h3><p>Plan a small business, estimate costs, choose a name, prepare marketing messages and track sales.</p></div>
+      <div class="lesson-card"><h3>📝 CV & applications</h3><p>Prepare a professional CV, cover letter, job application and employer follow-up email.</p></div>
+    </section>
+
+    <section id="tasks" class="page">
+      <div class="section-heading"><h2>Daily Tasks</h2><span>SAVED ON THIS DEVICE</span></div>
+      <div class="lesson-card">
+        <div class="task-entry"><input id="taskInput" placeholder="Add a task..."><button class="primary" id="addTask">Add</button></div>
+        <div id="taskList" class="task-list"></div>
+        <button class="text-button" id="clearDone">Clear completed tasks</button>
+      </div>
+      <div class="notice">Tasks are stored locally in this browser. They do not automatically create phone notifications.</div>
+    </section>
+
+    <section id="profile" class="page">
+      <div class="section-heading"><h2>Profile & Settings</h2><span>YOUR ASSISTANT</span></div>
+      <div class="lesson-card profile-card">
+        <div class="avatar">MQR</div><h3>Qaiser</h3><p class="muted">Personal AI learning assistant</p>
+      </div>
+      <div class="lesson-card">
+        <h3>App information</h3>
+        <p>Version 1.0 • Progressive Web App</p>
+        <p class="muted">Install this app from your browser menu using “Add to Home screen” or “Install app”.</p>
+        <button class="secondary full" id="installButton" hidden>Install MQR App</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-go="home"><span>⌂</span><small>Home</small></button>
+    <button class="nav-item" data-go="chat"><span>◉</span><small>Chat</small></button>
+    <button class="nav-item" data-go="english"><span>📚</span><small>English</small></button>
+    <button class="nav-item" data-go="tasks"><span>✓</span><small>Tasks</small></button>
+    <button class="nav-item" data-go="profile"><span>☻</span><small>Profile</small></button>
+  </nav>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

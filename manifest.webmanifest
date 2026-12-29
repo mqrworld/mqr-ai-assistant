@@ -1,0 +1,17 @@
+{
+  "name": "MQR AI ASSISTANT",
+  "short_name": "MQR AI",
+  "description": "Your AI. Your Teacher. Your Assistant.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1915",
+  "theme_color": "#10231d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
